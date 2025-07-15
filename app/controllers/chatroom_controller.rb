@@ -1,7 +1,7 @@
 class ChatroomController < ApplicationController
   def index
-    # @messages = Message.all.order(created_at: :desc)
-    # @message = Message.new
+    @messages = Message.all.order(created_at: :desc)
+    @message = Message.new
   end
 
   def create
