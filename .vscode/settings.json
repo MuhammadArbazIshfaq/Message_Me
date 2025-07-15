@@ -1,0 +1,43 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // ERB and HTML formatting
+  "[erb]": {
+    "editor.defaultFormatter": "elia.erb-formatter"
+  },
+  "[html.erb]": {
+    "editor.defaultFormatter": "elia.erb-formatter"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  // Ruby formatting
+  "[ruby]": {
+    "editor.defaultFormatter": "testdouble.vscode-standard-ruby"
+  },
+
+  // File associations
+  "files.associations": {
+    "*.html.erb": "erb",
+    "*.erb": "erb"
+  },
+
+  // Auto-indent and formatting options
+  "editor.insertSpaces": true,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": true,
+  "editor.trimAutoWhitespace": true,
+
+  // HTML formatting in ERB files
+  "html.format.enable": true,
+  "html.format.wrapLineLength": 120,
+  "html.format.indentInnerHtml": true,
+  "html.format.preserveNewLines": true,
+  "html.format.maxPreserveNewLines": 2,
+  "html.format.indentHandlebars": false,
+  "html.format.endWithNewline": false,
+  "html.format.extraLiners": "head, body, /html",
+  "html.format.wrapAttributes": "auto"
+}
