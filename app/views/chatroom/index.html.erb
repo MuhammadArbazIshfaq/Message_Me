@@ -9,25 +9,22 @@
   <!-- Chat column -->
   <div class="twelve wide column">
     <div class="ui fluid raised card chatbox">
-      <div class="content">
+      <div class="content" id="message-feed">
         <div class="ui feed">
+          
          <%= render 'message' %>
        </div>
       </div>
 
       <div class="extra content">
-       <%= form_with model: @message, url:messages_path,  method: :post,local: true, html: { class: "ui reply form" } do |f| %>
-  <div class="field">
-    <div class="ui fluid right icon input">
-      <%= f.text_field :body, placeholder: "Type a message..." %>
-      <button type="submit" class="ui icon orange button">
-        <i class="edit icon"></i>
-      </button>
-    </div>
-  </div>
-<% end %>
-
-
+       <%= form_with model: @message, url: messages_path, method: :post, html: { class: "ui reply form", id: "message-form" } do |f| %>
+         <div class="field">
+           <div class="ui fluid action input">
+             <%= f.text_field :body, placeholder: "Type a message...", required: true %>
+             <%= f.button "Send", class: "ui icon orange button" %>
+           </div>
+         </div>
+       <% end %>
       </div>
     </div>
   </div>

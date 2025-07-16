@@ -1,0 +1,15 @@
+<div class="event">
+  <div class="content">
+    <div class="summary">
+      <% if message.user.present? %>
+        <em class="ui blue "><%= message.user.username %></em>:
+      <% else %>
+        <em class="ui blue "> Anonymous: </em>
+      <% end %>
+      <em><%= message.body %></em>
+    </div>
+    <div class="date">
+      <small><%= time_ago_in_words(message.created_at) %> ago</small>
+    </div>
+  </div>
+</div>
