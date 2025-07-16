@@ -13,3 +13,31 @@
 .chatbox {
   height: 450px;
 }
+
+/* Flash message styles */
+.ui.message {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.ui.message .close {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.ui.message .close:hover {
+  opacity: 1;
+}
+
+/* Ensure close icon works for both positive and negative messages */
+.ui.positive.message .close,
+.ui.negative.message .close {
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.ui.positive.message .close:hover,
+.ui.negative.message .close:hover {
+  opacity: 1;
+}

@@ -11,36 +11,23 @@
     <div class="ui fluid raised card chatbox">
       <div class="content">
         <div class="ui feed">
-          <% @messages.each do |message| %>
-            <div class="event">
-              <div class="content">
-                <div class="summary">
-                  <% if message.user.present? %>
-  <span class="ui blue header"><%= message.user.username %></span>:
-
-                  <% else %>
-                    Anonymous:
-                  <% end %>
-                  <%= message.body %>
-                </div>
-                <div class="date">
-                  <%= time_ago_in_words(message.created_at) %> ago
-                </div>
-              </div>
-            </div>
-          <% end %>
-        </div>
+         <%= render 'message' %>
+       </div>
       </div>
 
       <div class="extra content">
-        <form class="ui reply form">
-          <div class="field">
-            <div class="ui fluid right icon input">
-              <input type="text" placeholder="Enter a message…">
-              <i class="edit icon"></i>
-            </div>
-          </div>
-        </form>
+       <%= form_with model: @message, url:messages_path,  method: :post,local: true, html: { class: "ui reply form" } do |f| %>
+  <div class="field">
+    <div class="ui fluid right icon input">
+      <%= f.text_field :body, placeholder: "Type a message..." %>
+      <button type="submit" class="ui icon orange button">
+        <i class="edit icon"></i>
+      </button>
+    </div>
+  </div>
+<% end %>
+
+
       </div>
     </div>
   </div>

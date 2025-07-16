@@ -1,18 +1,22 @@
-  <%= link_to "Chatroom", root_path , class: "item" %>
+<%= link_to "Chatroom", root_path, class: "item" %>
 
-  <a class="item">
-    Messages
-  </a>
-  <div class="right menu">
-    <div class="ui dropdown item">
-      Accounts <i class="dropdown icon"></i>
-      <div class="menu">
-        <a class="item">Log out</a>
-       <%= link_to "Log in", login_path , class: "item" %>
-        <a class="item">Sign up</a>
-      </div>
-    </div>
-    <div class="item">
-        <div class="ui primary button">Sign Up</div>
+<a class="item">Messages</a>
+
+<div class="right menu">
+  <div class="ui dropdown item">
+    Accounts <i class="dropdown icon"></i>
+    <div class="menu">
+      <% if logged_in? %>
+        <span class="item">Welcome, <%= current_user.username %>!</span>
+        <%= link_to "Log out", logout_path,data: { turbo_method: :delete }, class: "item" %>
+      <% else %>
+        <%= link_to "Log in", login_path, class: "item" %>
+      <% end %>
     </div>
   </div>
+
+  <% unless logged_in? %>
+    <div class="item">
+    </div>
+  <% end %>
+</div>

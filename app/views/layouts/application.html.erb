@@ -35,6 +35,17 @@
 </div>
 </div>
 <div class="ui container" >
+    <%# Flash messages %>
+    <% flash.each do |type, message| %>
+      <div class="ui <%= type == 'error' ? 'negative' : 'positive' %> message" data-flash-type="<%= type %>">
+        <i class="close icon"></i>
+        <div class="header">
+          <%= type == 'error' ? 'Error!' : 'Success!' %>
+        </div>
+        <p><%= message %></p>
+      </div>
+    <% end %>
+    
     <%= yield %>
     </div>
   </body>
