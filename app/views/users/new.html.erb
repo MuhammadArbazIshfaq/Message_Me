@@ -1,0 +1,41 @@
+<div class="ui middle aligned center aligned grid">
+  <div class="column">
+    <h2 class="ui orange image header">
+      <i class="user plus icon"></i>
+      <div class="content">
+        Create Your Account
+      </div>
+    </h2>
+    
+    <%= form_with model: @user, url: signup_path, local: true, html: { class: "ui large form" } do |f| %>
+      <div class="ui stacked segment">
+        <div class="field">
+          <div class="ui left icon input">
+            <i class="user icon"></i>
+            <%= f.text_field :username, placeholder: "Username", required: true %>
+          </div>
+        </div>
+        
+        <div class="field">
+          <div class="ui left icon input">
+            <i class="lock icon"></i>
+            <%= f.password_field :password, placeholder: "Password", required: true %>
+          </div>
+        </div>
+        
+        <div class="field">
+          <div class="ui left icon input">
+            <i class="lock icon"></i>
+            <%= f.password_field :password_confirmation, placeholder: "Confirm Password", required: true %>
+          </div>
+        </div>
+        
+        <%= f.submit "Sign Up", class: "ui fluid large orange submit button" %>
+      </div>
+    <% end %>
+
+    <div class="ui message">
+      Already have an account? <%= link_to "Login here", login_path, class: "ui orange text" %>
+    </div>
+  </div>
+</div>

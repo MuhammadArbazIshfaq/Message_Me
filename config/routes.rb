@@ -14,9 +14,14 @@ Rails.application.routes.draw do
   get "login", to: "sessions#new"
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"
+  
+  # User registration routes
+  get "signup", to: "users#new"
+  post "signup", to: "users#create"
+  
  resources :messages, only: [:create]
 
- mount ActionCable.server , at: "/cable"
-
+ 
+  mount ActionCable.server , at: "/cable"
 
 end

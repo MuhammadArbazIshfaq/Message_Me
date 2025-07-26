@@ -1,1 +1,61 @@
 @import "semantic-ui";
+
+.chatbox {
+  .content {
+    height: 400px;
+    overflow-y: auto;
+  }
+}
+
+#message-feed {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+// Responsive chat layout
+.ui.two.column.grid {
+  display: flex;
+  flex-wrap: nowrap; /* Prevent stacking */
+  gap: 1rem; /* Space between columns */
+}
+
+.ui.two.column.grid > .column {
+  flex: 1 1 0;
+  min-width: 0; /* Allows shrinking */
+}
+
+@media only screen and (max-width: 768px) {
+  .ui.two.column.grid > .column {
+    flex: 1 1 50%; /* Each column takes 50% of width */
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .ui.two.column.grid > .column {
+    flex: 1 1 100%; /* As last fallback, full width */
+  }
+}
+.chatbox {
+  max-width: 100%;
+}
+
+// Hide text on very small screens
+
+// Authentication pages styling (login and signup)
+.ui.middle.aligned.center.aligned.grid {
+  height: 100vh;
+
+  .column {
+    max-width: 450px;
+  }
+
+  .ui.orange.image.header {
+    margin-top: -50px;
+  }
+}
+
+// Background for auth pages
+body:has(.ui.middle.aligned.center.aligned.grid) {
+  background-color: #dadada;
+}

@@ -5,9 +5,9 @@
   Say Something
 </h2>
 
-<div class="ui two column grid">
+<div class="ui stackable two column grid" data-user-id="<%= current_user.id %>">
   <!-- Chat column -->
-  <div class="twelve wide column">
+  <div class="eleven wide computer sixteen wide tablet column">
     <div class="ui fluid raised card chatbox">
       <div class="content" id="message-feed">
         <div class="ui feed">
@@ -17,26 +17,35 @@
       </div>
 
       <div class="extra content">
-       <%= form_with model: @message, url: messages_path, method: :post, html: { class: "ui reply form", id: "message-form" } do |f| %>
-         <div class="field">
-           <div class="ui fluid action input">
-             <%= f.text_field :body, placeholder: "Type a message...", required: true %>
-             <%= f.button "Send", class: "ui icon orange button" %>
-           </div>
-         </div>
-       <% end %>
+        <div class="ui reply form" id="message-form">
+          <div class="field">
+            <div class="ui fluid action input">
+              <input type="text" id="message-input" placeholder="Type a message..." required autocomplete="off">
+              <button type="button" id="send-button" class="ui icon orange button">Send</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Sidebar column -->
-  <div class="four wide column">
+  <div class="five wide computer sixteen wide tablet column">
     <div class="ui fluid raised card chatbox">
       <div class="content">
         <div class="ui inverted vertical menu">
-          <a class="active item">Home</a>
-          <a class="item">Messages</a>
-          <a class="item">Friends</a>
+          <a class="active item">
+            <i class="home icon"></i>
+            <span class="mobile hidden">Home</span>
+          </a>
+          <a class="item">
+            <i class="comments icon"></i>
+            <span class="mobile hidden">Messages</span>
+          </a>
+          <a class="item">
+            <i class="users icon"></i>
+            <span class="mobile hidden">Friends</span>
+          </a>
         </div>
       </div>
     </div>
